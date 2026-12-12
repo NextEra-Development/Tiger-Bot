@@ -28,7 +28,7 @@ module.exports = {
         const newData = { guild: interaction.guildId };
         newData[interaction.options.getString('type')] = channel.id;
 
-        const data = await stats.findOneAndUpdate({ guild: interaction.guildId }, newData, { new: true }) || await stats.create(newData);
+        const data = await stats.findOneAndUpdate({ guild: interaction.guildId }, newData, { returnDocument: 'after' }) || await stats.create(newData);
 
         await interaction.editReply({ content: `Added stats for ${interaction.options.getString('type')}` });
     },

@@ -23,7 +23,7 @@ require('dotenv').config();
 
 // Added to suppress the Mongoose warning
 mongoose.set('strictQuery', true);
-mongoose.connect(process.env.MONGO_URI, { useUnifiedTopology: true, useNewUrlParser: true });
+mongoose.connect(process.env.MONGO_URI);
 
 const client = new Discord.Client({
     // GuildMembers and MessageContent are privileged intents and must be enabled in the Developer Portal.
