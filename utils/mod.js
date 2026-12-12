@@ -71,7 +71,7 @@ async function logCase({ guild, user, moderator, type, reason, duration }) {
     const config = await guildConfig.findOneAndUpdate(
         { id: guild.id },
         { $inc: { caseCounter: 1 } },
-        { new: true, upsert: true }
+        { returnDocument: 'after', upsert: true }
     );
 
     return infraction.create({
