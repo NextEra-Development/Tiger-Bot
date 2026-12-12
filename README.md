@@ -34,6 +34,8 @@ Moderation commands check that both you and the bot outrank the target. Every ki
 
 ## Installation
 
+Tiger Bot requires Node.js 20.19.0 or later.
+
 1. Clone the repository:
     ```sh
     git clone https://github.com/NextEra-Development/Tiger-Bot.git
