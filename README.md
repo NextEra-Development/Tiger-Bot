@@ -36,7 +36,7 @@ Moderation commands check that both you and the bot outrank the target. Every ki
 
 1. Clone the repository:
     ```sh
-    git clone https://github.com/Prarambha369/Tiger-Bot.git
+    git clone https://github.com/NextEra-Development/Tiger-Bot.git
     cd Tiger-Bot
     ```
 
