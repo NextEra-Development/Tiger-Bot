@@ -6,7 +6,7 @@ module.exports = async (client, message) => {
 
     const data = await guildConfigs.findOne({ id: message.guild.id }) || {};
 
-    if (!data.xp || data?.ignoreXP?.includes(message.channel.id) || message.author.bot) return;
+    if (!data.xp || data?.ignoreXP?.includes(message.channel.id)) return;
 
     const userData = await users.findOne({ user: message.author.id, guild: message.guild.id }) || await users.create({ user: message.author.id, guild: message.guild.id });
 
