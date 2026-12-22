@@ -5,7 +5,7 @@ const { EmbedBuilder, MessageCollector } = require('discord.js');
 
 module.exports = async (client, message) => {
     const p = "";
-    if (message.author.bot) return;
+    if (!message.guild || message.author.bot) return;
 
     const data = await guildConfigs.findOne({ id: message.guild.id });
 

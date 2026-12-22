@@ -2,6 +2,8 @@ const guildConfigs = require('../models/guildConfig');
 const users = require('../models/user_xp');
 
 module.exports = async (client, message) => {
+    if (!message.guild || message.author.bot) return;
+
     const data = await guildConfigs.findOne({ id: message.guild.id }) || {};
 
     if (!data.xp || data?.ignoreXP?.includes(message.channel.id) || message.author.bot) return;
