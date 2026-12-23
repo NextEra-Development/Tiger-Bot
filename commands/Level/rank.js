@@ -32,7 +32,7 @@ module.exports = {
 
         let reqXP = 100;
 
-        for (let i = 1; i <= data.level; i++)reqXP += 5 * (i ^ 2) + (50 * i) + 100;
+        for (let i = 1; i <= data.level; i++)reqXP += 5 * (i ** 2) + (50 * i) + 100;
       const embed = new EmbedBuilder()
      .setTitle('USERS DATA ')
      .setDescription(`USER LEVEL = ${data.level}\n\nUSER XP = ${data.xp}/${reqXP}`) 

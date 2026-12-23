@@ -16,7 +16,7 @@ module.exports = async (client, message) => {
 
     userData.xp += xp;
 
-    for (let i = 1; i <= userData.level; i++)reqXP += 5 * (i ^ 2) + (50 * i) + 100;
+    for (let i = 1; i <= userData.level; i++)reqXP += 5 * (i ** 2) + (50 * i) + 100;
 
     if (userData.xp >= reqXP) {
         userData.level += 1;
