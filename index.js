@@ -23,7 +23,11 @@ require('dotenv').config();
 
 // Added to suppress the Mongoose warning
 mongoose.set('strictQuery', true);
-mongoose.connect(process.env.MONGO_URI);
+if (process.env.MONGO_URI) {
+    mongoose.connect(process.env.MONGO_URI).catch(err => console.error('MongoDB connection error:', err));
+} else {
+    console.error('MONGO_URI is not set; database features will not work.');
+}
 
 const client = new Discord.Client({
     // GuildMembers and MessageContent are privileged intents and must be enabled in the Developer Portal.
@@ -37,7 +41,8 @@ const client = new Discord.Client({
 client.owners = [process.env.OWNER_ID];
 
 client.commands = new Discord.Collection();
-client.categories = readdirSync(join(__dirname, "./commands"));
+client.categories = readdirSync(join(__dirname, "./commands"))
+    .filter(file => fs.statSync(join(__dirname, "./commands", file)).isDirectory());
 
 readdirSync(join(__dirname, "./events"))
     .filter(file => file.endsWith(".js"))

@@ -2,9 +2,11 @@ const guildConfigs = require('../models/guildConfig');
 const users = require('../models/user_xp');
 
 module.exports = async (client, message) => {
+    if (!message.guild || message.author.bot) return;
+
     const data = await guildConfigs.findOne({ id: message.guild.id }) || {};
 
-    if (!data.xp || data?.ignoreXP?.includes(message.channel.id) || message.author.bot) return;
+    if (!data.xp || data?.ignoreXP?.includes(message.channel.id)) return;
 
     const userData = await users.findOne({ user: message.author.id, guild: message.guild.id }) || await users.create({ user: message.author.id, guild: message.guild.id });
 
@@ -14,7 +16,7 @@ module.exports = async (client, message) => {
 
     userData.xp += xp;
 
-    for (let i = 1; i <= userData.level; i++)reqXP += 5 * (i ^ 2) + (50 * i) + 100;
+    for (let i = 1; i <= userData.level; i++)reqXP += 5 * (i ** 2) + (50 * i) + 100;
 
     if (userData.xp >= reqXP) {
         userData.level += 1;
